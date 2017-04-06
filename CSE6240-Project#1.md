@@ -7,7 +7,7 @@ Generative Model is a type of model which can create new data similar with what 
 ## Part 2: Application on letter generation
 Now it's time to implement DCGANs on a toy model. Here we use the [notMNIST](http://yaroslavvb.blogspot.com/2011/09/notmnist-dataset.html) dataset. There are 10 classes, with letters A-J taken from different fonts. We first use skimage package to lodd the image as numpy matrix and convert the dimension to (28,28,1), which is similiar with MNIST data dimension.
 
-'''
+```Python
 from skimage import io
 import numpy as np
 from skimage.transform import resize
@@ -21,4 +21,20 @@ for collections in image_coll:
         X_train.append(resize(img,(28,28,1)))
 # convet to numpy array
 X_train = np.array(X_train)
-'''
+```
+And print some samples images:
+
+```Python
+index = np.random.choice(X_train.shape[0],9)
+samples = X_train[index,:,:,:]
+plt.figure(figsize=(7,7))
+for i in range(samples.shape[0]):
+    plt.subplot(3,3,i+1)
+    img = samples[i,:,:,0]
+    plt.imshow(img)
+    plt.axis('off')
+plt.tight_layout()
+plt.show()
+```
+
+[[https://github.com/ekss1121/gans-tutorial/Screen Shot 2017-04-06 at 10.41.20 AM.png]]
